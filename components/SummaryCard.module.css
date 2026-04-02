@@ -1,0 +1,133 @@
+.card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-card);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.iconWrap {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.balance .iconWrap {
+  background: var(--accent-primary-light);
+  color: var(--accent-primary);
+}
+
+.income .iconWrap {
+  background: var(--accent-green-light);
+  color: var(--accent-green);
+}
+
+.expense .iconWrap {
+  background: var(--accent-red-light);
+  color: var(--accent-red);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.trendUp {
+  color: var(--accent-green);
+}
+
+.trendDown {
+  color: var(--accent-red);
+}
+
+.trendLabel {
+  color: var(--text-tertiary);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* Glow effect */
+.glow {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  opacity: 0.08;
+  filter: blur(30px);
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.balance .glow {
+  background: var(--accent-primary);
+}
+
+.income .glow {
+  background: var(--accent-green);
+}
+
+.expense .glow {
+  background: var(--accent-red);
+}
+
+.card:hover .glow {
+  opacity: 0.15;
+}
+
+@media (max-width: 768px) {
+  .value {
+    font-size: 1.4rem;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .iconWrap {
+    width: 36px;
+    height: 36px;
+  }
+}
